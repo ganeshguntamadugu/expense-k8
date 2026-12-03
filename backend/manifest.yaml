@@ -40,6 +40,17 @@ spec:
           limits:
             cpu: "150m"
             memory: "160Mi"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 15
+          periodSeconds: 10
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 15
+          periodSeconds: 10
         envFrom:
           - configMapRef:
               name: expense-backend
