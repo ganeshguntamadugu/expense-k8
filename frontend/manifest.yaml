@@ -155,7 +155,7 @@ metadata:
   name: frontend
   namespace: expense
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     project: expense
     enviroment: dev
@@ -179,4 +179,15 @@ spec:
   minReplicas: 1
   maxReplicas: 10
   targetCPUUtilizationPercentage: 15
-
+---
+apiVersion: elbv2.k8s.aws/v1beta1
+kind: TargetGroupBinding
+metadata:
+  name: expense-frontend-tgb
+  namespace: expense
+spec:
+  serviceRef:
+    name: frontend # route traffic to the frontend-service
+    port: 80
+  targetGroupName: expense-dev-tg
+  targetType: ip
