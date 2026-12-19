@@ -189,5 +189,5 @@ spec:
   serviceRef:
     name: frontend # route traffic to the frontend-service
     port: 80
-  targetGroupARN: arn:aws:elasticloadbalancing:us-east-1:324860463113:targetgroup/expense-dev-tg/5217b68aa251e648
+  targetGroupName: expense-dev-tg
   targetType: ip
